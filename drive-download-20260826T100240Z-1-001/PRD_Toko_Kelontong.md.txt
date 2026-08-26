@@ -1,0 +1,45 @@
+PRD: Aplikasi Penjualan Toko Kelontong
+1. Executive Summary
+Aplikasi mobile-first untuk toko kelontong yang memudahkan tracking hutang pembeli, monitoring stock, dan koordinasi supplier dengan interface minimal & offline-first.
+2. Problem Statement
+	•	Hutang pembeli tidak tertrack → piutang hilang
+	•	Stock sering kosong atau overstock
+	•	Komunikasi supplier lambat & error
+	•	Pencatatan manual (not scalable)
+3. Target User
+Pemilik/kasir toko kelontong (usia 25-55, tech adoption rendah, mobile user)
+4. Core Features (MVP)
+4.1 Hutang Pembeli
+	•	Record hutang: nama + nominal + tgl
+	•	Cicilan tracker
+	•	WhatsApp reminder otomatis
+	•	Debt summary dashboard
+4.2 Stock Monitoring
+	•	Input masuk/keluar barang (manual tally)
+	•	Alert minimum stock
+	•	Top 5 best sellers
+	•	Stock history
+4.3 Supplier Coordination
+	•	Daftar supplier + kontak
+	•	Order history
+	•	Quick WhatsApp order button
+	•	Invoice tracking
+4.4 Finance Summary
+	•	Daily cash summary
+	•	Simple P&L snapshot
+	•	Backup otomatis
+5. Technical Constraints
+	•	Offline-first (intermittent internet)
+	•	Mobile-only (Android/iOS)
+	•	No complex login (PIN-based)
+	•	SQLite local DB
+	•	Sync when online
+6. Success Metrics
+	•	DAU > 80% (daily active users)
+	•	Hutang collected dalam 30 hari > 90%
+	•	Stock out incidents < 5% dari inventory
+7. Timeline
+	•	Week 1-2: Development
+	•	Week 3: Pilot test (10 stores)
+	•	Week 4: Iterate & launch
+

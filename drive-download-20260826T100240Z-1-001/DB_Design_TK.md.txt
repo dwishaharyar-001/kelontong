@@ -1,0 +1,133 @@
+DB Design Structure: Aplikasi Toko Kelontong
+Database: SQLite (Local Storage)
+Table 1: users
+id (PK)
+
+store_name TEXT
+
+owner_name TEXT
+
+phone TEXT
+
+pin_hash TEXT
+
+created_at TIMESTAMP
+Table 2: customers (Hutang)
+id (PK)
+
+customer_name TEXT
+
+phone TEXT (optional)
+
+total_debt DECIMAL
+
+debt_status ENUM ['active', 'settled']
+
+last_payment_date TIMESTAMP
+
+created_at TIMESTAMP
+
+updated_at TIMESTAMP
+Table 3: debt_transactions
+id (PK)
+
+customer_id (FK)
+
+amount DECIMAL
+
+type ENUM ['hutang', 'bayar', 'diskon']
+
+date TIMESTAMP
+
+notes TEXT
+
+created_at TIMESTAMP
+Table 4: inventory
+id (PK)
+
+item_name TEXT
+
+barcode TEXT (optional)
+
+category TEXT
+
+quantity INT
+
+min_quantity INT
+
+unit_price DECIMAL
+
+sell_price DECIMAL
+
+supplier_id (FK)
+
+last_updated TIMESTAMP
+Table 5: inventory_log
+id (PK)
+
+inventory_id (FK)
+
+transaction_type ENUM ['in', 'out']
+
+quantity INT
+
+notes TEXT
+
+date TIMESTAMP
+Table 6: suppliers
+id (PK)
+
+supplier_name TEXT
+
+phone TEXT
+
+email TEXT (optional)
+
+address TEXT
+
+payment_term TEXT
+
+status ENUM ['active', 'inactive']
+Table 7: orders
+id (PK)
+
+supplier_id (FK)
+
+order_date TIMESTAMP
+
+delivery_date TIMESTAMP (optional)
+
+total_amount DECIMAL
+
+status ENUM ['pending', 'delivered', 'cancelled']
+
+notes TEXT
+Table 8: order_items
+id (PK)
+
+order_id (FK)
+
+inventory_id (FK)
+
+quantity INT
+
+unit_price DECIMAL
+Table 9: cash_summary (Daily)
+id (PK)
+
+date DATE
+
+opening_balance DECIMAL
+
+cash_in DECIMAL
+
+cash_out DECIMAL
+
+closing_balance DECIMAL
+
+created_at TIMESTAMP
+Sync Strategy
+	•	Local DB primary
+	•	Cloud sync (Firebase Realtime / Firestore) saat online
+	•	Last-write-wins conflict resolution
+

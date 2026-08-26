@@ -1,0 +1,366 @@
+API Specification: Aplikasi Toko Kelontong
+Base URL
+https://api.tokkelontong.id/v1
+Authentication
+	•	Header: Authorization: Bearer {token}
+	•	Token obtained post-login (JWT, 24h expiry)
+
+
+1. AUTH Endpoints
+POST /auth/login
+Request:
+
+{
+
+  "phone": "+6281234567890",
+
+  "pin": "1234"
+
+}
+
+Response (200):
+
+{
+
+  "token": "eyJhbGc...",
+
+  "user": {
+
+    "id": 1,
+
+    "store_name": "Toko Dwi Jaya",
+
+    "phone": "+6281234567890"
+
+  }
+
+}
+
+
+2. HUTANG (Debt) Endpoints
+GET /debts
+Query: ?status=active&limit=20&offset=0
+
+Response (200):
+
+{
+
+  "data": [
+
+    {
+
+      "id": 1,
+
+      "customer_name": "Budi",
+
+      "total_debt": 100000,
+
+      "debt_status": "active",
+
+      "last_payment_date": "2024-08-20",
+
+      "days_overdue": 5
+
+    }
+
+  ],
+
+  "total": 12,
+
+  "offset": 0
+
+}
+POST /debts
+Request:
+
+{
+
+  "customer_name": "Budi",
+
+  "phone": "+6281234567890",
+
+  "amount": 50000,
+
+  "notes": "Beli mie dan gula"
+
+}
+
+Response (201): Created debt object
+POST /debts/{id}/payment
+Request:
+
+{
+
+  "amount": 25000,
+
+  "payment_date": "2024-08-25"
+
+}
+
+Response (200): Updated debt object
+DELETE /debts/{id}
+Response (204): No Content
+
+
+3. INVENTORY Endpoints
+GET /inventory
+Query: ?category=makanan&low_stock=true
+
+Response (200):
+
+{
+
+  "data": [
+
+    {
+
+      "id": 1,
+
+      "item_name": "Mie Instan",
+
+      "quantity": 2,
+
+      "min_quantity": 10,
+
+      "unit_price": 2500,
+
+      "sell_price": 3000,
+
+      "status": "low_stock"
+
+    }
+
+  ]
+
+}
+POST /inventory
+Request:
+
+{
+
+  "item_name": "Mie Instan",
+
+  "category": "makanan",
+
+  "quantity": 50,
+
+  "min_quantity": 10,
+
+  "unit_price": 2500,
+
+  "sell_price": 3000,
+
+  "supplier_id": 1
+
+}
+
+Response (201): Created item
+PATCH /inventory/{id}/adjust
+Request:
+
+{
+
+  "transaction_type": "in",
+
+  "quantity": 10,
+
+  "notes": "Restock dari Distributor"
+
+}
+
+Response (200): Updated inventory + log entry
+GET /inventory/{id}/history
+Response (200):
+
+{
+
+  "data": [
+
+    {
+
+      "date": "2024-08-25",
+
+      "transaction_type": "in",
+
+      "quantity": 10,
+
+      "notes": "Restock"
+
+    }
+
+  ]
+
+}
+
+
+4. SUPPLIER Endpoints
+GET /suppliers
+Response (200):
+
+{
+
+  "data": [
+
+    {
+
+      "id": 1,
+
+      "supplier_name": "Dist. Maju Jaya",
+
+      "phone": "+6281234567890",
+
+      "status": "active"
+
+    }
+
+  ]
+
+}
+POST /suppliers
+Request:
+
+{
+
+  "supplier_name": "Dist. Maju Jaya",
+
+  "phone": "+6281234567890",
+
+  "payment_term": "10 hari"
+
+}
+
+Response (201): Created supplier
+GET /suppliers/{id}/orders
+Response (200):
+
+{
+
+  "data": [
+
+    {
+
+      "id": 1,
+
+      "order_date": "2024-08-25",
+
+      "total_amount": 500000,
+
+      "status": "pending",
+
+      "items": [
+
+        {"item_name": "Mie", "quantity": 50}
+
+      ]
+
+    }
+
+  ]
+
+}
+POST /suppliers/{id}/order
+Request:
+
+{
+
+  "items": [
+
+    {"inventory_id": 1, "quantity": 50}
+
+  ],
+
+  "notes": "Urgent, 1 hari delivery"
+
+}
+
+Response (201): Created order
+
+
+5. FINANCE Endpoints
+GET /finance/summary
+Query: ?date=2024-08-25
+
+Response (200):
+
+{
+
+  "date": "2024-08-25",
+
+  "opening_balance": 1000000,
+
+  "cash_in": 1200000,
+
+  "cash_out": 300000,
+
+  "closing_balance": 1900000
+
+}
+
+
+6. SYNC Endpoint (Offline-first)
+POST /sync
+Request:
+
+{
+
+  "changes": [
+
+    {
+
+      "table": "debts",
+
+      "action": "create",
+
+      "data": {...},
+
+      "timestamp": 1724329200
+
+    }
+
+  ],
+
+  "last_sync": 1724329000
+
+}
+
+Response (200):
+
+{
+
+  "synced": 5,
+
+  "remote_changes": [...],
+
+  "server_time": 1724329200
+
+}
+
+
+Error Response Format
+{
+
+  "error": {
+
+    "code": "INVALID_PIN",
+
+    "message": "PIN yang Anda masukkan salah",
+
+    "status": 401
+
+  }
+
+}
+Common Status Codes
+	•	200: OK
+	•	201: Created
+	•	204: No Content
+	•	400: Bad Request
+	•	401: Unauthorized
+	•	404: Not Found
+	•	500: Server Error
+
+
+Rate Limiting
+	•	Limit: 100 req/min per user
+	•	Header: X-RateLimit-Remaining
+

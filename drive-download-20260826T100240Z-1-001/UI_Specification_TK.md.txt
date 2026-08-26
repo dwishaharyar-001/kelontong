@@ -1,0 +1,163 @@
+UI Specification: Aplikasi Toko Kelontong
+Design Principles
+	•	Minimal & clean (low tech adoption users)
+	•	Large tap targets (50x50px minimum)
+	•	Indonesian language
+	•	Offline indicator visible
+	•	Dark mode optional (reduce eye strain)
+Screen 1: Login
+[Toko Kelontong App Logo]
+
+[PIN Input: ••••]
+
+[Tombol: Masuk]
+
+[Footer: Forgot PIN? Contact Support]
+Screen 2: Dashboard (Home)
+[Header: Toko Name | Offline/Online Indicator]
+
+[Card 1: Hutang Aktif]
+
+├─ Total: Rp 500K
+
+├─ Jumlah Pembeli: 12
+
+└─ [Lihat Detail >]
+
+[Card 2: Stock Alert]
+
+├─ 3 items low stock
+
+└─ [Lihat Detail >]
+
+[Card 3: Ringkasan Hari Ini]
+
+├─ Cash In: Rp 1.2M
+
+├─ Cash Out: Rp 300K
+
+└─ Net: Rp 900K
+
+[Bottom Nav]
+
+├─ 🏠 Home
+
+├─ 💰 Hutang
+
+├─ 📦 Barang
+
+├─ 🚚 Supplier
+
+└─ ⚙️ Settings
+Screen 3: Hutang (Debt Management)
+[Header: Daftar Hutang]
+
+[Search: Cari nama pembeli]
+
+[List View]
+
+├─ [Nama Pembeli | Rp 100K | 5 hari]
+
+│  ├─ [Bayar] [Cicil] [Hapus]
+
+└─ [Scroll...]
+
+[FAB: + Hutang Baru]
+Screen 3.1: Input Hutang Baru
+[Nama Pembeli] [Input text]
+
+[Nomor HP] [Input text] (optional)
+
+[Nominal] [Input number]
+
+[Catatan] [Input text]
+
+[Tombol: Simpan] [Batal]
+Screen 4: Barang (Inventory)
+[Header: Daftar Barang]
+
+[Search: Cari barang]
+
+[List View - Grid/List toggle]
+
+├─ [Nama | Stok: 5 | ⚠️ Low | Rp 5K]
+
+│  └─ [Edit] [Lihat History]
+
+└─ [Scroll...]
+
+[FAB: + Barang Baru]
+Screen 4.1: Adjust Stock
+[Nama Barang]
+
+[Stok Sekarang: 10]
+
+[Input Qty: ___] [In/Out toggle]
+
+[Catatan] [Input]
+
+[Tombol: Update]
+Screen 5: Supplier
+[Header: Daftar Supplier]
+
+[List View]
+
+├─ [Nama | Kontak]
+
+│  ├─ [📞 Call] [💬 WhatsApp] [📋 Order]
+
+└─ [Scroll...]
+
+[FAB: + Supplier Baru]
+Screen 5.1: Quick Order
+[Supplier: [Dropdown]]
+
+[Pilih Barang: [Checkbox list]]
+
+  ├─ ☐ Mie 10 bungkus
+
+  ├─ ☐ Gula 5 kg
+
+  └─ ☐ ...
+
+[Total: Rp 500K]
+
+[Tombol: Kirim via WhatsApp]
+Screen 6: Settings
+[Store Info]
+
+├─ Nama Toko
+
+├─ Nomor HP
+
+└─ [Edit]
+
+[Security]
+
+├─ Change PIN
+
+└─ [Update]
+
+[Backup]
+
+├─ Last Backup: Today 10:30 AM
+
+└─ [Backup Sekarang]
+
+[About]
+
+├─ Version: 1.0
+
+└─ Support: +62-xxx
+Color Palette
+	•	Primary: #2E7D32 (Green - trust)
+	•	Secondary: #1976D2 (Blue)
+	•	Warning: #D32F2F (Red - alerts)
+	•	Neutral: #F5F5F5 (Light gray bg)
+	•	Text: #212121 (Dark gray)
+Typography
+	•	Header: 20px, Bold
+	•	Body: 14px, Regular
+	•	Caption: 12px, Light
+	•	Font: Roboto / System default
+
