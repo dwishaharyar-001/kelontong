@@ -106,8 +106,34 @@ export const AppProvider = ({ children }) => {
 
   // --- ACTIONS ---
 
+  // Helper: Find product by barcode
+  const findProductByBarcode = (barcode) => {
+    if (!barcode) return null;
+    const clean = barcode.toString().trim().toLowerCase();
+    return inventory.find(i => (i.barcode && i.barcode.toString().trim().toLowerCase() === clean) || (i.item_name && i.item_name.toLowerCase() === clean));
+  };
+
+  // Helper: Deduct stock when items are sold or loaned
+  const deductInventoryStock = (items) => {
+    if (!Array.isArray(items) || items.length === 0) return;
+    setInventory(prev =>
+      prev.map(invItem => {
+        const matched = items.find(it => it.id === invItem.id);
+        if (matched) {
+          const qtyToDeduct = Number(matched.quantity || matched.qty) || 0;
+          return {
+            ...invItem,
+            quantity: Math.max(0, invItem.quantity - qtyToDeduct),
+            last_updated: new Date().toISOString(),
+          };
+        }
+        return invItem;
+      })
+    );
+  };
+
   // 1. Catat Hutang Baru
-  const recordDebt = ({ customerName, phone, amount, notes }) => {
+  const recordDebt = ({ customerName, phone, amount, notes, items = [] }) => {
     const numAmount = Number(amount);
     let existingCust = customers.find(
       c => c.customer_name.trim().toLowerCase() === customerName.trim().toLowerCase()
@@ -150,6 +176,11 @@ export const AppProvider = ({ children }) => {
     }
 
     setCustomers(updatedCusts);
+
+    // Deduct stock if items were provided
+    if (Array.isArray(items) && items.length > 0) {
+      deductInventoryStock(items);
+    }
 
     // Add transaction log
     const newTx = {
@@ -239,12 +270,18 @@ export const AppProvider = ({ children }) => {
       last_updated: new Date().toISOString(),
     };
     setInventory(prev => [newProduct, ...prev]);
+    return newProduct;
   };
 
   // 5. Catat Arus Kas Masuk / Keluar
-  const recordCashFlow = ({ type, amount, notes }) => {
+  const recordCashFlow = ({ type, amount, notes, items = [] }) => {
     const numAmount = Number(amount);
     const todayStr = new Date().toISOString().split('T')[0];
+
+    // Deduct stock if selling items for cash
+    if (type === 'in' && Array.isArray(items) && items.length > 0) {
+      deductInventoryStock(items);
+    }
 
     setCashSummary(prev => {
       const todayIndex = prev.findIndex(item => item.date === todayStr);
@@ -447,6 +484,8 @@ export const AppProvider = ({ children }) => {
         payDebt,
         adjustStock,
         addProduct,
+        findProductByBarcode,
+        deductInventoryStock,
         updateSupplier,
         addSupplier,
         deleteSupplier,

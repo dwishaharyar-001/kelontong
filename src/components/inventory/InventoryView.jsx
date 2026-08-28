@@ -11,11 +11,15 @@ import {
   ArrowUpCircle,
   TrendingDown,
   Layers,
+  Camera,
+  Barcode,
 } from 'lucide-react';
+import { BarcodeScannerModal } from '../common/BarcodeScannerModal';
 
 export const InventoryView = () => {
-  const { inventory, lowStockItems, suppliers, openModal } = useApp();
+  const { inventory, lowStockItems, suppliers, openModal, findProductByBarcode } = useApp();
 
+  const [isScannerOpen, setIsScannerOpen] = useState(false);
   const [searchFilter, setSearchFilter] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('Semua');
 
@@ -40,6 +44,17 @@ export const InventoryView = () => {
     (sum, item) => sum + item.quantity * item.sell_price,
     0
   );
+
+  const handleScanRestockSuccess = (scannedBarcode) => {
+    const product = findProductByBarcode(scannedBarcode);
+    if (product) {
+      openModal('adjustStock', product);
+    } else {
+      if (confirm(`Barcode "${scannedBarcode}" belum terdaftar. Buka form Registrasi Barang Baru?`)) {
+        openModal('addProduct');
+      }
+    }
+  };
 
   return (
     <div className="space-y-6 pb-8">
@@ -103,18 +118,27 @@ export const InventoryView = () => {
             ))}
           </div>
 
-          {/* Search & Add Button */}
-          <div className="flex items-center gap-3">
+          {/* Search, Scan Restock & Add Button */}
+          <div className="flex items-center gap-2">
             <div className="relative">
               <input
                 type="text"
                 value={searchFilter}
                 onChange={(e) => setSearchFilter(e.target.value)}
                 placeholder="Cari barang atau barcode..."
-                className="bg-slate-50 border border-slate-200/80 rounded-full pl-9 pr-4 py-2 text-xs text-slate-700 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 transition w-60"
+                className="bg-slate-50 border border-slate-200/80 rounded-full pl-9 pr-4 py-2 text-xs text-slate-700 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 transition w-52"
               />
               <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-2.5" />
             </div>
+
+            <button
+              onClick={() => setIsScannerOpen(true)}
+              className="flex items-center gap-1.5 bg-slate-100 hover:bg-brand-50 hover:text-brand-600 text-slate-700 px-3.5 py-2 rounded-full font-bold text-xs border border-slate-200 transition"
+              title="Scan Barcode untuk Restock Cepat"
+            >
+              <Camera className="w-3.5 h-3.5" />
+              <span>Scan Restock</span>
+            </button>
 
             <button
               onClick={() => openModal('addProduct')}
@@ -227,6 +251,14 @@ export const InventoryView = () => {
           </table>
         </div>
       </div>
+
+      {/* Barcode Scanner Modal for Quick Restock */}
+      <BarcodeScannerModal
+        isOpen={isScannerOpen}
+        onClose={() => setIsScannerOpen(false)}
+        onScanSuccess={handleScanRestockSuccess}
+        title="Scan Barcode untuk Restock"
+      />
     </div>
   );
 };

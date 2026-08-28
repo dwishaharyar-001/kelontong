@@ -53,15 +53,20 @@ export const AdjustStockModal = () => {
         </div>
 
         {/* Current State */}
-        <div className="p-5 bg-slate-50 border-b border-slate-100 flex items-center justify-between">
+        <div className="p-4 bg-slate-50 border-b border-slate-100 flex items-center justify-between">
           <div>
-            <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Stok Saat Ini</span>
-            <h4 className="text-xl font-black text-slate-800">
+            <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Stok Saat Ini</span>
+            <h4 className="text-xl font-extrabold text-slate-800">
               {currentQty} {item.unit}
             </h4>
+            {item.barcode && (
+              <span className="text-[10px] font-mono text-slate-500 bg-slate-200/80 px-2 py-0.5 rounded-md mt-1 inline-block">
+                Barcode: {item.barcode}
+              </span>
+            )}
           </div>
           <div className="text-right">
-            <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Batas Minimum</span>
+            <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Batas Minimum</span>
             <p className="text-sm font-extrabold text-rose-500">
               {item.min_quantity} {item.unit}
             </p>
