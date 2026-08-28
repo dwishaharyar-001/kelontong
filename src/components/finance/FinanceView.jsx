@@ -22,48 +22,48 @@ export const FinanceView = () => {
   return (
     <div className="space-y-6 pb-8">
       {/* 3 Metric Cards */}
-      <div className="grid grid-cols-3 gap-5">
-        <div className="soft-card p-5">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div className="soft-card p-4">
           <div className="flex items-center justify-between mb-1">
-            <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">
+            <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
               Total Kas Masuk Hari Ini
             </span>
             <ArrowDownCircle className="w-4 h-4 text-emerald-500" />
           </div>
-          <h3 className="text-2xl font-black text-emerald-600">
+          <h3 className="text-xl font-extrabold text-emerald-600 truncate">
             {formatRupiah(todayCash.cash_in)}
           </h3>
-          <p className="text-xs text-slate-400 mt-1 font-medium">
+          <p className="text-[11px] text-slate-400 mt-0.5 font-medium">
             Penjualan tunai & pelunasan hutang
           </p>
         </div>
 
-        <div className="soft-card p-5">
+        <div className="soft-card p-4">
           <div className="flex items-center justify-between mb-1">
-            <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">
+            <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
               Total Kas Keluar Hari Ini
             </span>
             <ArrowUpCircle className="w-4 h-4 text-rose-500" />
           </div>
-          <h3 className="text-2xl font-black text-rose-600">
+          <h3 className="text-xl font-extrabold text-rose-600 truncate">
             {formatRupiah(todayCash.cash_out)}
           </h3>
-          <p className="text-xs text-slate-400 mt-1 font-medium">
+          <p className="text-[11px] text-slate-400 mt-0.5 font-medium">
             Belanja kulakan & biaya operasional
           </p>
         </div>
 
-        <div className="soft-card p-5">
+        <div className="soft-card p-4">
           <div className="flex items-center justify-between mb-1">
-            <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">
+            <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
               Saldo Akhir Kasir
             </span>
             <Wallet className="w-4 h-4 text-brand-500" />
           </div>
-          <h3 className="text-2xl font-black text-slate-800">
+          <h3 className="text-xl font-extrabold text-slate-800 truncate">
             {formatRupiah(todayCash.closing_balance)}
           </h3>
-          <p className="text-xs text-slate-400 mt-1 font-medium">
+          <p className="text-[11px] text-slate-400 mt-0.5 font-medium">
             Saldo fisik laci kasir saat ini
           </p>
         </div>

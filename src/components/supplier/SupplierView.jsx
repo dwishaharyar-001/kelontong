@@ -18,39 +18,39 @@ export const SupplierView = () => {
   return (
     <div className="space-y-6 pb-8">
       {/* 3 Metric Cards */}
-      <div className="grid grid-cols-3 gap-5">
-        <div className="soft-card p-5">
-          <p className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div className="soft-card p-4">
+          <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">
             Total Pemasok Aktif
           </p>
-          <h3 className="text-2xl font-black text-slate-800">
+          <h3 className="text-xl font-extrabold text-slate-800 truncate">
             {suppliers.length} Supplier
           </h3>
-          <p className="text-xs text-slate-400 mt-1 font-medium">
+          <p className="text-[11px] text-slate-400 mt-0.5 font-medium">
             Terhubung dan siap order
           </p>
         </div>
 
-        <div className="soft-card p-5">
-          <p className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">
+        <div className="soft-card p-4">
+          <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">
             Metode Pembayaran
           </p>
-          <h3 className="text-2xl font-black text-brand-600">
+          <h3 className="text-xl font-extrabold text-brand-600 truncate">
             Tempo & COD
           </h3>
-          <p className="text-xs text-slate-400 mt-1 font-medium">
+          <p className="text-[11px] text-slate-400 mt-0.5 font-medium">
             Sistem pembayaran fleksibel
           </p>
         </div>
 
-        <div className="soft-card p-5">
-          <p className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">
+        <div className="soft-card p-4">
+          <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">
             Aksi Restock Cepat
           </p>
-          <h3 className="text-2xl font-black text-emerald-600">
+          <h3 className="text-xl font-extrabold text-emerald-600 truncate">
             1-Click WA
           </h3>
-          <p className="text-xs text-slate-400 mt-1 font-medium">
+          <p className="text-[11px] text-slate-400 mt-0.5 font-medium">
             Format pesan otomatis tersusun
           </p>
         </div>

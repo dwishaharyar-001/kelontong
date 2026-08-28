@@ -71,39 +71,39 @@ export const DebtView = () => {
   return (
     <div className="space-y-6 pb-8">
       {/* 3 Metric Cards */}
-      <div className="grid grid-cols-3 gap-5">
-        <div className="soft-card p-5">
-          <p className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div className="soft-card p-4">
+          <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">
             Total Piutang Belum Lunas
           </p>
-          <h3 className="text-2xl font-black text-rose-600">
+          <h3 className="text-xl font-extrabold text-rose-600 truncate">
             {formatRupiah(totalActiveDebt)}
           </h3>
-          <p className="text-xs text-slate-400 mt-1 font-medium">
+          <p className="text-[11px] text-slate-400 mt-0.5 font-medium">
             Dari {activeDebts.length} pelanggan aktif
           </p>
         </div>
 
-        <div className="soft-card p-5">
-          <p className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">
+        <div className="soft-card p-4">
+          <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">
             Pelanggan Lunas
           </p>
-          <h3 className="text-2xl font-black text-emerald-600">
+          <h3 className="text-xl font-extrabold text-emerald-600 truncate">
             {settledCount} Pelanggan
           </h3>
-          <p className="text-xs text-slate-400 mt-1 font-medium">
+          <p className="text-[11px] text-slate-400 mt-0.5 font-medium">
             Tagihan terselesaikan
           </p>
         </div>
 
-        <div className="soft-card p-5">
-          <p className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">
+        <div className="soft-card p-4">
+          <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">
             Total Record Transaksi
           </p>
-          <h3 className="text-2xl font-black text-slate-800">
+          <h3 className="text-xl font-extrabold text-slate-800 truncate">
             {debtTransactions.length} Log
           </h3>
-          <p className="text-xs text-slate-400 mt-1 font-medium">
+          <p className="text-[11px] text-slate-400 mt-0.5 font-medium">
             Riwayat hutang & cicilan
           </p>
         </div>

@@ -44,39 +44,39 @@ export const InventoryView = () => {
   return (
     <div className="space-y-6 pb-8">
       {/* 3 Metric Cards */}
-      <div className="grid grid-cols-3 gap-5">
-        <div className="soft-card p-5">
-          <p className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div className="soft-card p-4">
+          <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">
             Total Jenis Barang
           </p>
-          <h3 className="text-2xl font-black text-slate-800">
+          <h3 className="text-xl font-extrabold text-slate-800 truncate">
             {inventory.length} Varian
           </h3>
-          <p className="text-xs text-slate-400 mt-1 font-medium">
+          <p className="text-[11px] text-slate-400 mt-0.5 font-medium">
             Tersimpan di gudang toko
           </p>
         </div>
 
-        <div className="soft-card p-5">
-          <p className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">
+        <div className="soft-card p-4">
+          <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">
             Stok Perlu Restock
           </p>
-          <h3 className="text-2xl font-black text-rose-600">
+          <h3 className="text-xl font-extrabold text-rose-600 truncate">
             {lowStockItems.length} Produk Kritis
           </h3>
-          <p className="text-xs text-slate-400 mt-1 font-medium">
+          <p className="text-[11px] text-slate-400 mt-0.5 font-medium">
             Di bawah batas minimum
           </p>
         </div>
 
-        <div className="soft-card p-5">
-          <p className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">
+        <div className="soft-card p-4">
+          <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">
             Estimasi Nilai Barang
           </p>
-          <h3 className="text-2xl font-black text-brand-600">
+          <h3 className="text-xl font-extrabold text-brand-600 truncate">
             {formatRupiah(totalInventoryValue)}
           </h3>
-          <p className="text-xs text-slate-400 mt-1 font-medium">
+          <p className="text-[11px] text-slate-400 mt-0.5 font-medium">
             Total aset inventaris
           </p>
         </div>
